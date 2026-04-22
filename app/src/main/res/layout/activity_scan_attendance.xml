@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#2E0249">
+
+    <!-- Status bar -->
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="#4CAF50"
+        android:text="Status: Waiting..."
+        android:textColor="#fff"
+        android:gravity="center"
+        android:textSize="16sp"
+        android:padding="8dp" />
+
+    <!-- Counter -->
+    <TextView
+        android:id="@+id/tvCounter"
+        android:layout_below="@id/tvStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Present: 0 / 0"
+        android:textColor="#fff"
+        android:gravity="center"
+        android:textSize="16sp"
+        android:padding="8dp" />
+
+    <!-- Camera preview area -->
+    <FrameLayout
+        android:id="@+id/cameraPreview"
+        android:layout_below="@id/tvCounter"
+        android:layout_above="@+id/btnFinish"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="30dp"
+        android:background="#33000000">
+
+        <!-- QR Box -->
+        <com.journeyapps.barcodescanner.DecoratedBarcodeView
+            android:id="@+id/barcodeView"
+            android:layout_width="match_parent"
+            android:layout_height="300dp"
+            android:layout_gravity="center"
+            app:zxing_framing_rect_width="250dp"
+            app:zxing_framing_rect_height="250dp"
+            app:zxing_preview_scaling_strategy="centerCrop"
+            app:zxing_use_texture_view="true"/>
+    </FrameLayout>
+
+    <!-- Finish Button -->
+    <Button
+        android:id="@+id/btnFinish"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="40dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Finish Attendance"
+        android:textStyle="bold"
+        android:backgroundTint="#E91E63"
+        android:textColor="#fff" />
+
+</RelativeLayout>
